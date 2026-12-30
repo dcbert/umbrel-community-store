@@ -1,0 +1,104 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: dcbert-miner-sentinel_ms-test-frontend_1
+      APP_PORT: 80
+
+  ms-test-db:
+    image: postgres:17.7@sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 1m
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: minersentinel
+      POSTGRES_PASSWORD: minersentinel
+      POSTGRES_DB: minersentinel
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U minersentinel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  ms-test-backend:
+    image: dcbert/minersentinel-backend:v1.3.0@sha256:b0d59747a888b8dab388065cfc7d3613fda214c147a017bc0d0ea530144a080d
+    restart: on-failure
+    stop_grace_period: 1m
+    depends_on:
+      ms-test-db:
+        condition: service_healthy
+    environment:
+      # Database configuration
+      POSTGRES_HOST: dcbert-miner-sentinel_ms-test-db_1
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: minersentinel
+      POSTGRES_USER: minersentinel
+      POSTGRES_PASSWORD: minersentinel
+      # Without this the backend calls http://data-service:5000, which can be the official app
+      DATA_SERVICE_URL: "http://dcbert-miner-sentinel_ms-test-data-service_1:5000"
+      # Django settings
+      DJANGO_SECRET_KEY: ${APP_SEED}
+      DJANGO_DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+      CORS_ALLOWED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:3083,https://${DEVICE_DOMAIN_NAME}:3083,http://${DEVICE_HOSTNAME}:3083,https://${DEVICE_HOSTNAME}:3083,http://*.ts.net:3083,${APP_DCBERT_MINER_SENTINEL_LOCAL_URLS}"
+      CSRF_TRUSTED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:3083,https://${DEVICE_DOMAIN_NAME}:3083,http://${DEVICE_HOSTNAME}:3083,https://${DEVICE_HOSTNAME}:3083,http://*.ts.net:3083,${APP_DCBERT_MINER_SENTINEL_LOCAL_URLS}"
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_PASSWORD: $APP_PASSWORD
+      DJANGO_SUPERUSER_EMAIL: "admin@umbrel.local"
+      # API URL for frontend
+      API_BASE_URL: "http://${DEVICE_DOMAIN_NAME}:3083"
+    command: >
+      sh -c "
+        python manage.py migrate &&
+        python manage.py collectstatic --noinput &&
+        (python manage.py createsuperuser --no-input ||
+        echo 'Superuser already exists or created — winning!') &&
+        gunicorn minersentinel.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120
+      "
+
+  ms-test-frontend:
+    image: dcbert/minersentinel-frontend:v1.3.0@sha256:efc26daacef0bfdbfd501b73a5d739c5c33e2afce7181c107a8910e06e338d20
+    restart: on-failure
+    stop_grace_period: 1m
+    depends_on:
+      - ms-test-backend
+    environment:
+      VITE_API_URL: "http://${DEVICE_DOMAIN_NAME}:3083"
+    # nginx.conf in the image points to http://backend:8000 and looks up the address only once.
+    # All Umbrel apps share one Docker network, so that name or an old address can be another app.
+    command:
+      - sh
+      - -c
+      - |
+        sed -i 's#proxy_pass http://backend:8000[^;]*;#resolver 127.0.0.11 valid=10s; set $$backend_host dcbert-miner-sentinel_ms-test-backend_1; proxy_pass http://$$backend_host:8000;#' /etc/nginx/conf.d/default.conf
+        exec nginx -g 'daemon off;'
+
+  ms-test-data-service:
+    image: dcbert/minersentinel-data-service:v1.3.0@sha256:8bc10d67bda0dd7510195d41636e42a681ec2ca89b1c2f7f2d7a9f3e36fc7fff
+    restart: on-failure
+    stop_grace_period: 1m
+    depends_on:
+      - ms-test-db
+      - ms-test-backend
+    environment:
+      # Database configuration
+      POSTGRES_HOST: dcbert-miner-sentinel_ms-test-db_1
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: minersentinel
+      POSTGRES_USER: minersentinel
+      POSTGRES_PASSWORD: minersentinel
+      # Backend API
+      BACKEND_URL: "http://dcbert-miner-sentinel_ms-test-backend_1:8000"
+      # Polling intervals (in seconds)
+      BITAXE_POLL_INTERVAL: 60
+      AVALON_POLL_INTERVAL: 60
+      POOL_POLL_INTERVAL: 300
+      # Telegram notifications (optional - configure via Django admin / Settings page)
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+      # Discord notifications (optional)
+      DISCORD_WEBHOOK_URL: ""

@@ -1,0 +1,97 @@
+manifestVersion: 1
+id: dcbert-miner-sentinel
+storage:
+  dataRoot: data
+category: bitcoin
+name: MinerSentinel (Test)
+icon: https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/logo.svg
+version: "1.3.0"
+tagline: Test channel of the Bitcoin miner monitor
+description: >-
+  This is the test channel of MinerSentinel. New versions come here first, so you may find bugs.
+  For normal use, install MinerSentinel from the official Umbrel App Store.
+
+
+  You can install this app next to the official one. The two apps have separate data, a separate
+  password and a separate port. Things to know when both are running:
+
+
+  - Both apps read your miners, so each miner gets more requests
+
+  - Automatic restart is on by default in both apps. Turn it off in one of them, and use Auto-tune in only one, or they will work against each other
+
+  - In the same browser, a login in one app logs you out of the other. Use a private window for one of them
+
+  - If the official app shows an error or the data of this app after both have started, restart the official app
+
+
+  Keep an eye on all your home Bitcoin miners from one dashboard. MinerSentinel tracks the hashrate,
+  temperature, power use and shares of each miner, alerts you when something goes wrong, and can
+  restart a miner that has frozen.
+
+
+  It works with Bitaxe, NerdQAxe, NMAxe and NerdNOS miners, and with the Avalon Nano 3, Nano 3S and Q.
+
+
+  - See your whole fleet at a glance, or open a miner for its charts and hardware details
+
+  - Get alerts on Telegram, Discord, ntfy, Gotify or a webhook when a miner goes offline, freezes, runs hot or sets a new best share
+
+  - Restart frozen miners automatically, or turn this off in Settings
+
+  - Reboot a miner, set its fan speed, or adjust its frequency, voltage or work mode, depending on the model
+
+  - Follow your solo mining stats on CKPool, Public Pool, BTC PoW Lab or Parasite Pool
+
+  - See your best shares and the estimated odds of beating your record
+
+  - Estimate what your miners cost to run, using your own electricity price
+
+  - Find Bitaxe, NerdQAxe and Avalon miners on your network, or add any supported miner by its IP address
+
+
+  NerdNOS miners can be monitored, but not controlled or restarted from the app. The history of your miners is stored on your Umbrel.
+releaseNotes: >-
+  Every page has a new design. It shows first if your miners are fine and what needs attention.
+
+
+  - Find lost hashrate: Analytics shows which miner was offline or slow and since when, what a change of settings did, and the energy each miner used
+
+
+  - Users: add people who can see everything but not control miners. If you forget your password, you can reset it in the app terminal
+
+
+  - Auto-tune: MinerSentinel looks for the best frequency and voltage within your limits, and restores your settings if it fails
+
+
+  - New alerts when you find a block or come close, and an optional weekly summary
+
+
+  - A setup guide for new installs, a connection test when you add a miner, and a check for new miner firmware
+
+
+  Offline miners no longer count in the total hashrate, power and cost. Your Umbrel password still works, and your data is kept.
+
+
+  If you made extra accounts before, those without the admin role can no longer control miners or change settings. You can change the role in Settings under Users.
+
+
+  Full release notes: https://github.com/dcbert/miner-sentinel/releases/tag/1.3.0
+developer: dcbert
+website: https://github.com/dcbert/miner-sentinel
+dependencies: []
+repo: https://github.com/dcbert/miner-sentinel
+support: https://github.com/dcbert/miner-sentinel/issues
+port: 3083
+gallery:
+  - https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/overview-dashboard.png
+  - https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/mining-dashboard.png
+  - https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/analytics-dashboard.png
+  - https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/device-details.png
+  - https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/device-controls.png
+path: ""
+defaultShell: ms-test-backend
+defaultUsername: "admin"
+deterministicPassword: true
+submitter: dcbert
+submission: https://github.com/dcbert/miner-sentinel
