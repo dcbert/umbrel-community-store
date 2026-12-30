@@ -50,7 +50,7 @@ All apps on an Umbrel share one Docker network. Docker also gives each container
 - each service here has its own name, such as `ms-test-backend`;
 - services call each other by the full container name, such as `dcbert-miner-sentinel_ms-test-backend_1`.
 
-If a name is fixed inside an image, change it in `command`, as the frontend of MinerSentinel does.
+The frontend of MinerSentinel reads the name of its backend from `BACKEND_HOST`. If a name is fixed inside an image, change it in `command`.
 
 ## Update an app
 

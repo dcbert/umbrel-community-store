@@ -5,7 +5,7 @@ storage:
 category: bitcoin
 name: MinerSentinel (Test)
 icon: https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/logo.svg
-version: "1.3.0"
+version: "1.4.0-test.1"
 tagline: Test channel of the Bitcoin miner monitor
 description: >-
   This is the test channel of MinerSentinel. New versions come here first, so you may find bugs.
@@ -52,31 +52,16 @@ description: >-
 
   NerdNOS miners can be monitored, but not controlled or restarted from the app. The history of your miners is stored on your Umbrel.
 releaseNotes: >-
-  Every page has a new design. It shows first if your miners are fine and what needs attention.
+  Test build of the next version. Please report problems on GitHub.
 
 
-  - Find lost hashrate: Analytics shows which miner was offline or slow and since when, what a change of settings did, and the energy each miner used
+  - New: the Avalon Nano 3S with the open-source Mujina firmware (ixOS). Add the miner, or edit it after you flashed it, and test the connection: the app finds the firmware. For now the app only reads these miners. Controls and Auto-tune are off. This is not tested on a real miner yet
 
 
-  - Users: add people who can see everything but not control miners. If you forget your password, you can reset it in the app terminal
+  - Fixed: the page no longer shows error 502, or data of another app, when the address of its backend changes
 
 
-  - Auto-tune: MinerSentinel looks for the best frequency and voltage within your limits, and restores your settings if it fails
-
-
-  - New alerts when you find a block or come close, and an optional weekly summary
-
-
-  - A setup guide for new installs, a connection test when you add a miner, and a check for new miner firmware
-
-
-  Offline miners no longer count in the total hashrate, power and cost. Your Umbrel password still works, and your data is kept.
-
-
-  If you made extra accounts before, those without the admin role can no longer control miners or change settings. You can change the role in Settings under Users.
-
-
-  Full release notes: https://github.com/dcbert/miner-sentinel/releases/tag/1.3.0
+  The app still shows 1.3.0 as its version. Your data and password are kept.
 developer: dcbert
 website: https://github.com/dcbert/miner-sentinel
 dependencies: []
