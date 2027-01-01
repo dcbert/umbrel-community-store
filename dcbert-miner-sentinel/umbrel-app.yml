@@ -5,7 +5,7 @@ storage:
 category: bitcoin
 name: MinerSentinel (Test)
 icon: https://raw.githubusercontent.com/dcbert/miner-sentinel/1.3.0/docs/images/logo.svg
-version: "1.4.0-test.1"
+version: "1.4.0-test.2"
 tagline: Test channel of the Bitcoin miner monitor
 description: >-
   This is the test channel of MinerSentinel. New versions come here first, so you may find bugs.
@@ -55,10 +55,16 @@ releaseNotes: >-
   Test build of the next version. Please report problems on GitHub.
 
 
-  - New: the Avalon Nano 3S with the open-source Mujina firmware (ixOS). Add the miner, or edit it after you flashed it, and test the connection: the app finds the firmware. For now the app only reads these miners. Controls and Auto-tune are off. This is not tested on a real miner yet
+  - New: controls for the Avalon Nano 3S with the open-source Mujina firmware (ixOS). Reboot it, set the fan, pause and resume mining, change the pool, or choose a tuning profile: Quiet, Efficient, Balanced or Max hash. Reading, fan, pause and resume were tested on a real miner. Reboot, pool change and a switch of the profile were not
 
 
-  - Fixed: the page no longer shows error 502, or data of another app, when the address of its backend changes
+  - Commands for this firmware need some seconds between them, so a control can take up to 10 seconds
+
+
+  - Fixed: a pool change no longer saves the pool password in Activity. Older entries can still contain it
+
+
+  - Fixed: a paused Avalon with Mujina firmware no longer gives a stagnation alert
 
 
   The app still shows 1.3.0 as its version. Your data and password are kept.

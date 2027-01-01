@@ -25,7 +25,7 @@ services:
       start_period: 120s
 
   ms-test-backend:
-    image: dcbert/minersentinel-backend:v1.4.0-test.1@sha256:a5ea4a03e887fd7a6edeb500604b494d28b61991c18d4b4907185d00309b0683
+    image: dcbert/minersentinel-backend:v1.4.0-test.2@sha256:21d325a89110ce472e5ff638b823758457de1f7c327d2cdbd03fae11e3afd947
     restart: on-failure
     stop_grace_period: 1m
     depends_on:
@@ -61,7 +61,7 @@ services:
       "
 
   ms-test-frontend:
-    image: dcbert/minersentinel-frontend:v1.4.0-test.1@sha256:83bbf3a81fe3abfcbb5f636937e373cd066e0943485a65ba3b095df413335871
+    image: dcbert/minersentinel-frontend:v1.4.0-test.2@sha256:047b0e95b275df7a60af91e0f40f2f1f862f8f893bb9fadabe7ce9c76f890375
     restart: on-failure
     stop_grace_period: 1m
     depends_on:
@@ -72,7 +72,7 @@ services:
       BACKEND_HOST: dcbert-miner-sentinel_ms-test-backend_1
 
   ms-test-data-service:
-    image: dcbert/minersentinel-data-service:v1.4.0-test.1@sha256:29432b80f28778c50d4561f957c323d2054f66f7ffa7fb8c7aae41b91487f587
+    image: dcbert/minersentinel-data-service:v1.4.0-test.2@sha256:5acf53ee8a8bf50973a2370aaab04c217ef01c98788475387ff5147e233e41aa
     restart: on-failure
     stop_grace_period: 1m
     depends_on:
